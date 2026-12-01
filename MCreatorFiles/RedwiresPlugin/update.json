@@ -1,13 +1,8 @@
 {
   "redwiresplugin": {
-  "latest": "7.2.2",
+  "latest": "8.0.0",
 	"changes": [
-		"Added chinese translations for recent procedure additions",
-		"(7.2.1) Fixed crash regarding removing multiple active effects from an entity whilst iterating through them",
-		"(7.2.0) Added procedure \"For each active effect of [entity] as ID: [string id] do [foreach]\" in the Actions tab",
-		"(7.2.0) Added the following active effect getters in the Utils tab: Duration, Amplifier, (is) Ambient, (is) Visible (aka are particles visible)",
-		"(7.2.0) Added procedure \"Remove active effect\" in Utils",
-		"(7.2.0) Removed unnecessary restrictions for placeholder procedure blocks that prevented it from being meaningfully right-clicked to duplicate or copy on Chromium MCreator versions (which, unfortunately, doesn't retroactively apply to existing procedures)"
+		"Added support for MCreator 2026.3 + NeoForge 26.3"
 	]
   }
 }

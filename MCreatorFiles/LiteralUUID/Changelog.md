@@ -1,3 +1,5 @@
+# 4.0.0
+- Added support for MCreator 2026.3 + NeoForge 26.3 (no changes needed, unsurprisingly)
 # 3.0.1
 - Added updateJSONURL and pluginPageID to plugin.json
 # 3.0.0

@@ -1,6 +1,6 @@
 # 6.0.0
 - Added support for MCreator 2026.3 + NeoForge 26.3
-- Fixed sign block text filtering getting/setting inconsistency with generators 1.20.1 and higher (tl;dr: misunderstood method parameter, unobfuscated code helped clear things up)
+- Fixed sign block text getting/setting filtering inconsistency with generators 1.20.1 and higher (tl;dr: misunderstood method parameter, unobfuscated code helped clear things up)
 # 5.5.1
 - Added /*@int*/ to all number input procedures just so MCreator knows how to handle it during code-gen
 - Changed a procedure text "Color [x] to number (Built-in)" to "Color [x] to number (2025.2-)"

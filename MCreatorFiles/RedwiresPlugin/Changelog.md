@@ -1,3 +1,5 @@
+# 8.0.0
+- Added support for MCreator 2026.3 + NeoForge 26.3
 # 7.2.2
 - Added chinese translations for recent procedure additions
 # 7.2.1

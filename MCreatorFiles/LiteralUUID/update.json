@@ -1,8 +1,8 @@
 {
   "literaluuid": {
-    "latest": "3.0.1",
+    "latest": "4.0.0",
 	"changes": [
-		"Added updateJSONURL and pluginPageID to plugin.json"
+		"Added support for MCreator 2026.3 + NeoForge 26.3 (no changes needed, unsurprisingly)"
 	]
   }
 }

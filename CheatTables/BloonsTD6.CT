@@ -6,7 +6,7 @@
   <CheatEntries>
     <CheatEntry>
       <ID>25</ID>
-      <Description>"Current supported version: 57.4.12224"</Description>
+      <Description>"Current supported version: 58.0.12416"</Description>
       <GroupHeader>1</GroupHeader>
     </CheatEntry>
     <CheatEntry>
@@ -77,7 +77,7 @@ db bytes
           <Description>"Tower attack speed multi"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Weapons.WeaponModel.Clone+73) //rate
-define(bytes, F3 0F 10 7B 68)
+define(bytes, F3 0F 10 7B 70)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -86,7 +86,7 @@ label(ret)
 newmem:
 push rax
 mov rax, atkSpeedMultiplier
-movss xmm7,[rbx+68]
+movss xmm7,[rbx+70]
 movss xmm0, [rax]
 sqrtss xmm0, xmm0
 mulss xmm7, xmm0
@@ -117,7 +117,7 @@ db bytes
           <Description>"Ability cooldown multi"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Behaviors.Abilities.AbilityModel.Clone+85) //cooldown
-define(bytes, F3 0F 10 BF 94 00 00 00)
+define(bytes, F3 0F 10 BF 9C 00 00 00)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -126,7 +126,7 @@ label(ret)
 newmem:
 push rax
 mov rax, abilityMultiplier
-movss xmm7,[rdi+00000094]
+movss xmm7,[rdi+0000009C]
 mulss xmm7, [rax]
 pop rax
 jmp ret
@@ -155,10 +155,10 @@ db bytes
           <ID>31</ID>
           <Description>"Tower base cost multi"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.TowerModel.Clone+C5) //cost
-define(bytes, F3 44 0F 10 56 58)
-define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+24A) //gamemode multiplier
-define(bytes2, F3 0F 59 46 58)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.TowerModel.Clone+EA) //cost
+define(bytes, F3 44 0F 10 56 60)
+define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+23A) //gamemode multiplier
+define(bytes2, F3 0F 59 46 60)
 [ENABLE]
 assert(addy, bytes)
 assert(addy2, bytes2)
@@ -168,7 +168,7 @@ label(ret)
 newmem:
 push rax
 mov rax, baseTowerMultiplier
-movss xmm10,[rsi+58]
+movss xmm10,[rsi+60]
 mulss xmm10, [rax]
 pop rax
 jmp ret
@@ -204,8 +204,8 @@ db bytes2
           <Description>"Upgrade cost multi"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Upgrades.UpgradeModel.Clone+5D) //cost
-define(bytes, 8B 47 28 48 8B 7F 50)
-define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+462)
+define(bytes, 8B 47 30 48 8B 7F 58)
+define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+452)
 define(bytes2, F3 0F 59 C8)
 [ENABLE]
 assert(addy, bytes)
@@ -216,12 +216,12 @@ label(ret)
 newmem:
 push rdx
 mov rdx, upgradeMultiplier
-mov eax, [rdi+28]
+mov eax, [rdi+30]
 cvtsi2ss xmm0, eax
 mulss xmm0, [rdx]
 cvtss2si eax, xmm0
 pop rdx
-mov rdi,[rdi+50]
+mov rdi,[rdi+58]
 jmp ret
 
 addy:
@@ -254,14 +254,14 @@ db bytes2
           <Description>"Towers always sellable + custom sellback"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(towermodel,Assets.Scripts.Models.Towers.TowerModel.Clone)
-define(addy,towermodel+347) //canAlwaysBeSold
-define(bytes, 0F B6 86 2A 01 00 00)
-define(addy2,towermodel+351) //blockSelling
-define(bytes2, 0F B6 86 2B 01 00 00)
-define(addy3,towermodel+30C) //sellbackModifierAdd
-define(bytes3, F3 44 0F 10 B6 40 01 00 00)
-define(addy4,towermodel+370) //ignoreMaxSellPercent
-define(bytes4, 0F B6 86 2D 01 00 00)
+define(addy,towermodel+39E) //canAlwaysBeSold
+define(bytes, 0F B6 86 32 01 00 00)
+define(addy2,towermodel+3A8) //blockSelling
+define(bytes2, 0F B6 86 33 01 00 00)
+define(addy3,towermodel+363) //sellbackModifierAdd
+define(bytes3, F3 44 0F 10 B6 48 01 00 00)
+define(addy4,towermodel+3C7) //ignoreMaxSellPercent
+define(bytes4, 0F B6 86 35 01 00 00)
 [ENABLE]
 assert(addy, bytes)
 assert(addy2, bytes2)
@@ -319,12 +319,12 @@ db bytes4
           <ID>59</ID>
           <Description>"Line of sight bypass"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.ProjectileModel.Clone+120) //ignoreBlockers
-define(bytes, 0F B6 47 44)
-define(addy2,Assets.Scripts.Models.Towers.Behaviors.Attack.AttackModel.Clone+D9) //attackThroughWalls
-define(bytes2, 44 0F B6 63 54)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.ProjectileModel.Clone+14E) //ignoreBlockers
+define(bytes, 0F B6 47 4C)
+define(addy2,Assets.Scripts.Models.Towers.Behaviors.Attack.AttackModel.Clone+113) //attackThroughWalls
+define(bytes2, 0F B6 6B 5C)
 define(addy3,Assets.Scripts.Models.Towers.Behaviors.Emissions.LineProjectileEmissionModel.Clone+103) //ignoreBlockers
-define(bytes3, 0F B6 43 48)
+define(bytes3, 0F B6 43 50)
 //addy3 is so a 4-x-x and 5-x-x Dartling Gunner can also bypass LoS (even if not visually)
 [ENABLE]
 assert(addy, bytes)
@@ -335,9 +335,8 @@ xor eax, eax
 inc eax
 
 addy2:
-push 1
-pop r12
-nop
+xor ebp, ebp
+inc ebp
 
 addy3:
 xor eax, eax
@@ -391,9 +390,9 @@ db bytes
           <Description>"Pop all bloon types"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel.Clone+6B) //immuneBloonProperties
-define(bytes, 44 8B 7F 3C)
-define(addy2,Assets.Scripts.Models.Bloons.BloonModel.Clone+194) //isCamo
-define(bytes2, 0F B6 86 8A 00 00 00)
+define(bytes, 44 8B 7F 44)
+define(addy2,Assets.Scripts.Models.Bloons.BloonModel.Clone+1C3) //isCamo
+define(bytes2, 0F B6 86 92 00 00 00)
 [ENABLE]
 assert(addy, bytes)
 assert(addy2, bytes2)
@@ -417,7 +416,7 @@ db bytes2
           <Description>"11 dollah hero upgrades"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Behaviors.HeroModel.Clone+43) //costPerXpToLevel
-define(bytes, F3 0F 10 7F 2C)
+define(bytes, F3 0F 10 7F 34)
 [ENABLE]
 assert(addy, bytes)
 addy:
@@ -434,7 +433,7 @@ db bytes
           <Description>"Hero XP scale mod"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Behaviors.HeroModel.Clone+3E)
-define(bytes, F3 0F 10 77 28)
+define(bytes, F3 0F 10 77 30)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -470,7 +469,7 @@ db bytes
           <Description>"Remove golden bloon I-frames"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.Behaviors.GoldenBloonModel.Clone+80) //invulnerableTime
-define(bytes, F3 45 0F 10 5D 3C)
+define(bytes, F3 45 0F 10 5D 44)
 [ENABLE]
 assert(addy, bytes)
 addy:
@@ -486,8 +485,8 @@ db bytes
           <ID>28</ID>
           <Description>"Bloons deal 0 damage"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+1CC) //leakDamage
-define(bytes, F3 44 0F 10 8E BC 00 00 00)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+216) //leakDamage
+define(bytes, F3 44 0F 10 8E C4 00 00 00)
 [ENABLE]
 assert(addy, bytes)
 addy:
@@ -503,8 +502,8 @@ db bytes
           <ID>44</ID>
           <Description>"Bloon speed mod"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+BD) //speed
-define(bytes, F3 0F 10 B6 E4 00 00 00)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+C5) //speed
+define(bytes, F3 0F 10 B6 EC 00 00 00)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -513,7 +512,7 @@ label(returnhere)
 newmem:
 push rax
 mov rax, bloonSpeedMulti
-movss xmm6,[rsi+000000E4]
+movss xmm6,[rsi+000000EC]
 movss xmm0, [rax]
 sqrtss xmm0, xmm0
 mulss xmm6, xmm0
@@ -545,7 +544,7 @@ db bytes
           <Description>"Damage multiplier hack"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.Behaviors.DamageModel.Clone+54) //damage
-define(bytes, F3 0F 10 77 30)
+define(bytes, F3 0F 10 77 38)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -554,7 +553,7 @@ label(ret)
 newmem:
 push rax
 mov rax, customDamageMulti
-movss xmm6,[rdi+30]
+movss xmm6,[rdi+38]
 movss xmm0, [rax]
 sqrtss xmm0, xmm0
 mulss xmm6, xmm0
@@ -584,8 +583,8 @@ db bytes
           <ID>32</ID>
           <Description>"Pierce hack"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.ProjectileModel.Clone+A0) //pierce
-define(bytes, F3 44 0F 10 57 3C)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Projectiles.ProjectileModel.Clone+114) //pierce
+define(bytes, F3 44 0F 10 47 44)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -594,7 +593,7 @@ label(ret)
 newmem:
 push rax
 mov rax, customPierce
-movss xmm10, [rax]
+movss xmm8, [rax]
 pop rax
 jmp ret
 
@@ -622,8 +621,8 @@ db bytes
           <ID>47</ID>
           <Description>"Reveal dev sandbox options"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+285) //dontShowInSandboxOnRelease
-define(bytes, 0F B6 86 E1 00 00 00)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.BloonModel.Clone+2C3) //dontShowInSandboxOnRelease
+define(bytes, 0F B6 86 E9 00 00 00)
 [ENABLE]
 assert(addy, bytes)
 addy:
@@ -643,13 +642,13 @@ db bytes
 define(addy,Assets.Scripts.Models.Powers.PowerModel.get_Cost) //cost (after MK to prevent flag)
 define(bytes, 48 89 5C 24 08)
 define(addy2,pwrclone+85) //quantity
-define(bytes2, 44 8B 6E 5C 48 8B 7E 38)
+define(bytes2, 44 8B 6E 64 48 8B 7E 40)
 define(addy3,pwrclone+71) //cost (allows paid powers to be purchased)
-define(bytes3, 44 8B 7E 28)
+define(bytes3, 44 8B 7E 30)
 define(addy4,Assets.Scripts.Models.Powers.PowerModel.get_CanBePurchasedWithMM) //cost (prevent MK preventing other power purchasing)
 define(bytes4, 48 89 5C 24 08)
 define(addy5,Assets.Scripts.Models.Powers.PowerProModel.Clone+9D) //quantity (but for power pro)
-define(bytes5, 44 8B 6E 5C 48 8B 7E 38)
+define(bytes5, 44 8B 6E 64 48 8B 7E 40)
 [ENABLE]
 assert(addy, bytes)
 assert(addy2, bytes2)
@@ -666,7 +665,7 @@ push rax
 mov rax, powerQuantity
 mov r13d,[rax]
 pop rax
-mov rdi,[rsi+38]
+mov rdi,[rsi+40]
 jmp ret2
 
 newmem5:
@@ -674,7 +673,7 @@ push rbx
 mov rbx, powerQuantity
 mov r13d,[rbx]
 pop rbx
-mov rdi,[rsi+38]
+mov rdi,[rsi+40]
 jmp ret5
 
 addy:
@@ -730,7 +729,7 @@ db bytes5
           <Description>"1 XP upgrades"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Upgrades.UpgradeModel.Clone+37) //xpCost
-define(bytes, 44 8B 6F 2C)
+define(bytes, 44 8B 6F 34)
 [ENABLE]
 assert(addy, bytes)
 addy:
@@ -747,9 +746,9 @@ db bytes
           <Description>"Rapidly-sent bloons"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Rounds.BloonGroupModel.Clone+4C) //start
-define(bytes, F3 0F 10 73 30)
+define(bytes, F3 0F 10 73 38)
 define(addy2,Assets.Scripts.Models.Rounds.BloonGroupModel.Clone+51) //end
-define(bytes2, F3 0F 10 7B 34)
+define(bytes2, F3 0F 10 7B 3C)
 [ENABLE]
 assert(addy, bytes)
 assert(addy2, bytes2)
@@ -775,7 +774,7 @@ db bytes2
           <Description>"Multi-bloon sends"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Rounds.BloonGroupModel.Clone+CC) //count
-define(bytes, 89 6B 38 48 8B 5C 24 50)
+define(bytes, 89 6B 40 48 8B 5C 24 50)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -786,7 +785,7 @@ push rax
 mov rax,bloonMultiplier
 imul ebp,dword ptr [rax]
 pop rax
-mov [rbx+38],ebp
+mov [rbx+40],ebp
 mov rbx,[rsp+50]
 jmp ret
 
@@ -814,8 +813,8 @@ db bytes
           <ID>34</ID>
           <Description>"Cash-per-pop hack"</Description>
           <VariableType>Auto Assembler Script</VariableType>
-          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.Behaviors.DistributeCashModel.Clone+86) //cash
-define(bytes, 0F 11 77 28 40 88 77 38)
+          <AssemblerScript>define(addy,Assets.Scripts.Models.Bloons.Behaviors.DistributeCashModel.Clone+B0) //cash
+define(bytes, F3 0F 11 73 30)
 [ENABLE]
 assert(addy, bytes)
 alloc(newmem,2048,addy)
@@ -824,16 +823,13 @@ label(ret)
 newmem:
 push rax
 mov rax, cashPerPopAmount
-movups [rdi+28],xmm6
 movss xmm0, [rax]
-movss [rdi+28], xmm0
+movss [rbx+30], xmm0
 pop rax
-mov [rdi+38],sil
 jmp ret
 
 addy:
 jmp newmem
-nop 3
 ret:
  
 [DISABLE]
@@ -856,7 +852,7 @@ db bytes
           <Description>"Custom monkey money reward"</Description>
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Gameplay.Mods.MonkeyMoneyModModel.Mutate+28) //hijack money write-back
-define(bytes, F3 0F 11 92 BC 00 00 00)
+define(bytes, F3 0F 11 92 C4 00 00 00)
 //other money values won't work if u dont have Mo' Monkey Money, which is why im doing this instead
 [ENABLE]
 assert(addy, bytes)
@@ -868,7 +864,7 @@ push rax
 mov rax, monkeyMoneyReward
 movss xmm2, [rax]
 pop rax
-movss [rdx+000000BC],xmm2
+movss [rdx+000000C4],xmm2
 jmp ret
 
 addy:

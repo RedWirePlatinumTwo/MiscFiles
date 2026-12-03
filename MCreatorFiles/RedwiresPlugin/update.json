@@ -1,8 +1,9 @@
 {
   "redwiresplugin": {
-  "latest": "8.0.0",
+  "latest": "8.0.1",
 	"changes": [
-		"Added support for MCreator 2026.3 + NeoForge 26.3"
+		"Included 26.3 new registry fields + datacomponents for plugin datalists",
+		"(8.0.0) Added support for MCreator 2026.3 + NeoForge 26.3"
 	]
   }
 }

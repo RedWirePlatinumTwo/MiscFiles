@@ -1,5 +1,5 @@
 # 8.0.1
-- Included 26.3 new registry fields + datacomponents for plugin datalists
+- Included NeoForge 26.3 new registry fields + datacomponents for plugin datalists
 # 8.0.0
 - Added support for MCreator 2026.3 + NeoForge 26.3
 # 7.2.2

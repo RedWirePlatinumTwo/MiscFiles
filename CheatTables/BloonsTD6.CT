@@ -6,7 +6,7 @@
   <CheatEntries>
     <CheatEntry>
       <ID>25</ID>
-      <Description>"Current supported version: 58.1.12441"</Description>
+      <Description>"Current supported version: 58.2"</Description>
       <GroupHeader>1</GroupHeader>
     </CheatEntry>
     <CheatEntry>
@@ -157,7 +157,7 @@ db bytes
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.TowerModel.Clone+EA) //cost
 define(bytes, F3 44 0F 10 56 60)
-define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+24A) //gamemode multiplier
+define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+23A) //gamemode multiplier
 define(bytes2, F3 0F 59 46 60)
 [ENABLE]
 assert(addy, bytes)
@@ -205,7 +205,7 @@ db bytes2
           <VariableType>Auto Assembler Script</VariableType>
           <AssemblerScript>define(addy,Assets.Scripts.Models.Towers.Upgrades.UpgradeModel.Clone+5D) //cost
 define(bytes, 8B 47 30 48 8B 7F 58)
-define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+462)
+define(addy2,Assets.Scripts.Models.Gameplay.Mods.GlobalCostModModel.Mutate+452)
 define(bytes2, F3 0F 59 C8)
 [ENABLE]
 assert(addy, bytes)

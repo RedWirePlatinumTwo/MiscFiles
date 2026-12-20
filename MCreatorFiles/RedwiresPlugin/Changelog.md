@@ -1,3 +1,12 @@
+# 8.1.0
+- Added procedure  "Is active effect [mobeffectcategory]" in Utils
+- Added procedure "Is [blockstate] an air block" in Data
+- Fixed "Is Entity Teleport event caused by [reason]" erroring for 1.21.4 or higher if "ChorusFruit" is selected
+- Fixed certain pre-set DataComponent default-setting errors that allowed strings as ResourceLocations/Identifiers for 26.1.2+ because i forgot to replace ResourceLocation with Identifier
+- Re-added global trigger names to all blocks under the "Global Trigger Procedures" category thanks to Chromium MCreator (aka any 2026 release) allowing lengthier procedure texts/lack of truncation
+- Added (semi-redundant) global trigger "Furnace fuel burn time (max 26.1.2)". Unlike MCreators Item Extension element, this gives you a little more flexibility to group items and give it the same burn time (or set a global burn time for everything. your choice, really)
+- Added procedure "Set fuel time of item to [number]" for the global trigger added above 
+- DataComponent COOKING_FUEL for 26.3 allows a number input value for the "Set default component [component] of [item] to [value]" procedure, with the exception that the value does not halve in Smokers/Blast Furnaces 
 # 8.0.1
 - Included NeoForge 26.3 new registry fields + datacomponents for plugin datalists
 # 8.0.0
